@@ -1,0 +1,12 @@
+extends template
+
+block header
+    header.header
+        +createMenu(menuItems, 'Таблица')
+        +createSearch()
+block main
+    main.main
+        
+block footer
+    footer.footer
+        +createFooter(footerInfo)

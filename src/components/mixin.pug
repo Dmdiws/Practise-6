@@ -1,11 +1,16 @@
-mixin createMenu(menu, active)
+mixin createMenu(menu, active, newValue = '')
     div.menu
         -var b = 'menu'
         each value, key in menu
             if active == key
                 a(class=b+"__link " + b+"__link--active", href= value)= key
+                if (newValue)
+                    a(class=b+"__link " + b+"__link--subtopic", href= newValue)= newValue
             else
                 a(class=b+"__link ", href= value)= key
+
+mixin createButton(text, modifier = "")
+    input(type="button", class="button" + (modifier ? " button--" + modifier : ""), value=text)
 
 mixin createSearch()
     div.search
@@ -17,33 +22,47 @@ mixin createGallery(images)
     div.gallery
         -var b = 'gallery'
         each image, index in images
-            img(class=b+"__item " + b +"__item--img-"+(index+1), src=image, alt="Gallery Image " + (index + 1))
+            -var isConnected = (index) === 0
+            a(class=b+"__link " + b +"__link--connected-"+(index+1), href= isConnected ? 'about.html' : '#')
+                img(class=b+"__item ", src=image, alt="Gallery Image " + (index + 1))
 
 mixin createLeftSection(articles, sectionComponents)
-    -var b = 'sections'
     -var c = 'articles'
     -var d = 'topic'
-    div(class=b+"__left-section")
+    div(class="left-section")
         div(class=c)
             each article in articles
                 div.article
-                    img(class=c+"__img", src=article.img, alt=article.title)
+                    div.article__component
+                        img(class=article+"__img", src=article.img, alt=article.title)
                     h3(class=c+"__title")= article.title
-                    p(class=c+"__text")= article.text
+                    p(class=c+"__text") #{article.text} #[a(class=c+"__link", href="#") ...]
         
-        div(class=d)
-            each component in sectionComponents
-                img(class=d+"__img", src=component.img, alt=component.title)
+        each component, index in sectionComponents
+            div(class=d)
+                - var isMirrored = (index + 1) % 2 === 0
+                div(class=d+"__component " + (isMirrored ? d+"__component--mirrored" : ""))
+                    img(class=d+"__img", src=component.img, alt=component.title)
                 div.container
-                h3(class=d+"__title")= component.title
-                p(class=d+"__text")= component.text
+                    h3(class=d+"__title")= component.title
+                    p(class=d+"__text")= component.text
+                    +createButton(buttonText, isMirrored ? "mirrored" : "")
+
+mixin createRightSection(sectionComponents)
+    div(class="right-section")
+        each component, index in sectionComponents
+            - var isMirrored = (index + 1) % 2 === 0
+            div(class="small-topic")
+                div(class="small-topic__component " + (isMirrored ? "small-topic__component--mirrored" : ""))
+                    img(class="small-topic__img", src=component.img, alt=component.title)
+                h3(class="small-topic__title")= component.title
+                p(class="small-topic__text")= component.text
+                +createButton(buttonText, isMirrored ? "mirrored" : "")
 
 mixin createFooter(footerInfo)
     -var b = 'footer'
-    -var count = 1
-    each item in footerInfo
-        if count % 2 === 0
+    each item, index in footerInfo
+        if (index+1) % 2 === 0
             p(class=b+"__info " + b +"__info--accent")= item
         else
             p(class=b+"__info")= item
-        -count=count+1
