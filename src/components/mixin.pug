@@ -5,7 +5,7 @@ mixin createMenu(menu, active, newValue = '')
             if active == key
                 a(class=b+"__link " + b+"__link--active", href= value)= key
                 if (newValue)
-                    a(class=b+"__link " + b+"__link--subtopic", href= newValue)= newValue
+                    a(class=b+"__link " + b+"__link--subtopic", href= 'about.html')= newValue
             else
                 a(class=b+"__link ", href= value)= key
 
@@ -34,7 +34,7 @@ mixin createLeftSection(articles, sectionComponents)
             each article in articles
                 div.article
                     div.article__component
-                        img(class=article+"__img", src=article.img, alt=article.title)
+                        img(class="article__img", src=article.img, alt=article.title)
                     h3(class=c+"__title")= article.title
                     p(class=c+"__text") #{article.text} #[a(class=c+"__link", href="#") ...]
         
@@ -66,3 +66,13 @@ mixin createFooter(footerInfo)
             p(class=b+"__info " + b +"__info--accent")= item
         else
             p(class=b+"__info")= item
+
+mixin createDescription(bank)
+    -var b = 'content'
+        div(class=b)
+            div.container
+                img(class=b+"__img", src=bank.img, alt=bank.name)
+                div.container__text
+                    h2(class=b+"__title")= bank.name
+                    h3(class=b+"__subtitle")= bank.title
+            p(class=b+"__text")= bank.text
