@@ -1,0 +1,16 @@
+extends template
+
+block header
+    header.header
+        +createMenu(menuItems, 'Главная')
+        +createSearch()
+block main
+    main.main
+        +createGallery(galleryImages)
+        div.sections
+            +createLeftSection(articles,leftSectionComponents)
+            div.sections__right-section
+block footer
+    footer.footer
+        +createFooter(footerInfo)
+    
