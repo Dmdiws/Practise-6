@@ -2,7 +2,7 @@
 @use "sass:map";
 @use "sass:list";
 
-$breakpoint-mobile: 600px;
+$breakpoint-mobile: 660px;
 $base-font-size: 16px;
 $base-gap: 5px;
 $radius-small: 5px;
@@ -58,6 +58,7 @@ $colors: (
     border-light:  rgb(189, 189, 189),
     border:        brown,
     text-muted:    grey,
+    unavailable-content: rgb(196, 196, 196),
     white:         white,
     black:         black
 );
@@ -135,14 +136,8 @@ body {
         }
 
         &__button {
-            background: map.get($colors, primary);
-            transition: background 0.3s ease;
-            border: none;
-            color: map.get($colors, white);
-            border-radius: $radius-small;
-            @include hover {
-                background: map.get($colors, primary-light);
-            }
+            @include button(center);
+            border: 0;
         }
 
         @include mobile {
@@ -370,7 +365,7 @@ body {
                 width: 100%;
                 padding-left: 0;
 
-                > img {
+                &__img {
                     width: 100%;
                 }
             }
@@ -450,6 +445,149 @@ body {
     }
 }
 
+/*--------------------------------------------------------------------------*/
 
+.chart {
+    margin-top: $base-gap*2;
+    &__title {
+        color: map.get($colors, primary);
+    }
+    &__container {
+        @include flex($direction:row,$justify:space-evenly)
+    }
+    .axis {
+        background: map.get($colors, white);
+        width: fit-content;
+        border-radius: 5px;
+        &__title {
+        background: map.get($colors, primary-light);
+        margin: 0;
+        padding: 8px 13px;
+        color: map.get($colors, white);
+        border-radius: 5px;
+    }
+    }
+    &__option {
+        color: map.get($colors, black);
+    }
+    &__graphic {
+        display: flex;
+        flex-direction: column;
+        gap: $base-gap * 2;
+        margin-top: $base-gap * 2;
+        .button {
+            @include button(center);
+            border: 0;
+        }
+    }
+    &__text {
+        margin: 0 auto;
+        width: fit-content;
+        text-align: center;
+        background: map.get($colors, unavailable-content);
+        font-weight: 700;
+        padding: 8px 13px;
+        border: 3px solid map.get($colors, primary);
+        border-radius:5px;
+    }
+    @include mobile() {
+        &__container {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+}
 
+.filters {
+    margin-top: $base-gap*2;
+    .fields {
+        @include flex(column,$base-gap)
+    }
+    &__title {
+        color: map.get($colors, primary);
+        margin-bottom: $base-gap;
+    }
+    &__buttons {
+        @include flex(row, $base-gap);
+        margin-top: $base-gap*2;
+        .button {
+            width: fit-content;
+            border: 0;
+            @include button()
+        }
+    }
+    &__option {
+        @include flex(row, $base-gap);
+        label {
+            width: fit-content;
+            padding: 1px;
+            color: map.get($colors, white);
+            background-color: map.get($colors, primary);
+            border-radius:5px;
+        }
+        input, select {
+            width: fit-content;
+        }
+    }
+    @include mobile {
+        &__buttons, &__option {
+            flex-direction: column;
+        }
+    }
+}
 
+.sorting {
+    margin-top: $base-gap*2;
+    &__title {
+        color: map.get($colors, primary);
+        margin-bottom: $base-gap;
+    }    
+    .sorting-form {
+        @include flex(column, $base-gap);
+        &__level {
+            @include flex(row,$base-gap);
+            label {
+                padding: 1px;
+                color: map.get($colors, white);
+                background-color: map.get($colors, primary);
+                border-radius: 5px;
+                width: fit-content;
+            }
+            select {
+                width: fit-content;
+            }
+        }
+        input {
+            @include button(start);
+            border: 0;
+        }
+    }
+    @include mobile() {
+        .sorting-form {
+            &__level {
+                flex-direction: column;
+            }
+        }
+    }
+}
+
+.table {
+    display: grid;
+    margin-top: $base-gap*2;
+    border: 1px black;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    &__title {
+        overflow-wrap: break-word;
+        font-weight: bold;
+        text-align: center;
+        background: map.get($colors, primary-light);
+        border: 1px solid map.get($colors, black);
+        padding: $base-gap;
+    }
+    &__element {
+        overflow-wrap: break-word;
+        text-align: center;
+        border: 1px solid map.get($colors, black);
+        padding: $base-gap;
+    }
+}

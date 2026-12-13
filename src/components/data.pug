@@ -84,4 +84,148 @@ block variables
             text: 'Крупнейший банк в России, а также в Центральной и Восточной Европе. Свою историю Сбербанк ведет с 1841 года, когда император Николай I подписал указ об учреждении сберегательных касс. У банка более 110 млн активных частных клиентов и 3,5 млн активных корпоративных клиентов. Основной акционер банка — Фонд национального благосостояния, которому принадлежит 50% плюс одна акция, остальной пакет — в свободном обращении. С 2022 года Сбербанк находится под самыми жесткими санкциями США — в SDN-листе. По итогам 2025 года Сбербанк в очередной раз обновил рекорд среди российских банков по годовой чистой прибыли — она достигла 1,706 трлн рублей. Консалтинговая компания Brand Finance оценила бренд «Сбера» в $7,1 млрд. Банк предлагает весь спектр инвестиционно-банковских услуг, в ряде классических сегментов банковского бизнеса (например, на рынках депозитов и кредитования) занимает лидирующие позиции. Особое внимание «Сбер» уделяет инвестициям в искусственный интеллект — совокупные инвестиции в развитие генеративного ИИ в 2024-2026 годах составят около 600 млрд рублей.'
         }
 
+    - 
+        var titles = ['Компания', 'Тип', 'Город', 'Год основания', 'Отрасль', 'Выручка, млрд руб.', 'Количество сотрудников', 'Активы, млрд руб.']
+
+    -
+        var companies = [
+            { name: "Газпром", type: "ПАО", city: "Санкт-Петербург", year: 1989, industry: "Нефтегазовая промышленность", revenue: 10715, employees: 479000, assets: 29000 },
+            { name: "Роснефть", type: "ПАО", city: "Москва", year: 1993, industry: "Нефтегазовая промышленность", revenue: 10120, employees: 345000, assets: 15900 },
+            { name: "Сбербанк", type: "ПАО", city: "Москва", year: 1841, industry: "Банковская деятельность", revenue: 9400, employees: 310000, assets: 53000 },
+            { name: "ЛУКОЙЛ", type: "ПАО", city: "Москва", year: 1991, industry: "Нефтегазовая промышленность", revenue: 6700, employees: 105000, assets: 13000 },
+            { name: "ВТБ", type: "ПАО", city: "Москва", year: 1990, industry: "Банковская деятельность", revenue: 4700, employees: 95000, assets: 32000 },
+            { name: "X5 Group", type: "МКПАО", city: "Москва", year: 2006, industry: "Розничная торговля", revenue: 3900, employees: 384000, assets: 1500 },
+            { name: "Ростех", type: "Госкорпорация", city: "Москва", year: 2007, industry: "Промышленность", revenue: 3600, employees: 800000, assets: 8000 },
+            { name: "Российские железные дороги", type: "ОАО", city: "Москва", year: 2003, industry: "Транспорт", revenue: 3300, employees: 700000, assets: 10000 },
+            { name: "Росатом", type: "Госкорпорация", city: "Москва", year: 2007, industry: "Атомная энергетика", revenue: 3000, employees: 380000, assets: 8500 },
+            { name: "Магнит", type: "ПАО", city: "Краснодар", year: 1994, industry: "Розничная торговля", revenue: 3000, employees: 350000, assets: 1300 },
+            { name: "Газпромбанк", type: "АО", city: "Москва", year: 1990, industry: "Банковская деятельность", revenue: 3000, employees: 17000, assets: 13500 },
+            { name: "Татнефть", type: "ПАО", city: "Альметьевск", year: 1950, industry: "Нефтегазовая промышленность", revenue: 2000, employees: 45000, assets: 2100 },
+            { name: "Альфа-Банк", type: "АО", city: "Москва", year: 1990, industry: "Банковская деятельность", revenue: 1700, employees: 30000, assets: 12000 },
+            { name: "Интер РАО", type: "ПАО", city: "Москва", year: 1997, industry: "Энергетика", revenue: 1500, employees: 55000, assets: 1500 },
+            { name: "НОВАТЭК", type: "ПАО", city: "Тарко-Сале", year: 1994, industry: "Газовая промышленность", revenue: 1400, employees: 15000, assets: 3700 },
+            { name: "Транснефть", type: "ПАО", city: "Москва", year: 1993, industry: "Нефтяная инфраструктура", revenue: 1300, employees: 120000, assets: 4500 },
+            { name: "СИБУР", type: "ПАО", city: "Москва", year: 1995, industry: "Химическая промышленность", revenue: 1200, employees: 55000, assets: 2900 },
+            { name: "Норникель", type: "ПАО", city: "Москва", year: 1997, industry: "Цветная металлургия", revenue: 1100, employees: 80000, assets: 4000 },
+            { name: "Русал", type: "МКПАО", city: "Калининград", year: 2000, industry: "Цветная металлургия", revenue: 1000, employees: 50000, assets: 3000 },
+            { name: "Яндекс", type: "МКПАО", city: "Москва", year: 1997, industry: "Информационные технологии", revenue: 1100, employees: 30000, assets: 600 },
+            { name: "НЛМК", type: "ПАО", city: "Липецк", year: 1931, industry: "Чёрная металлургия", revenue: 900, employees: 50000, assets: 2000 },
+            { name: "Т-Технологии", type: "ПАО", city: "Москва", year: 2006, industry: "Финансовые технологии", revenue: 850, employees: 50000, assets: 4500 },
+            { name: "Лента", type: "МКПАО", city: "Санкт-Петербург", year: 1993, industry: "Розничная торговля", revenue: 900, employees: 125000, assets: 700 },
+            { name: "Аэрофлот", type: "ПАО", city: "Москва", year: 1923, industry: "Авиация", revenue: 800, employees: 55000, assets: 700 },
+            { name: "Северсталь", type: "ПАО", city: "Череповец", year: 1993, industry: "Чёрная металлургия", revenue: 780, employees: 50000, assets: 1700 },
+            { name: "Ростелеком", type: "ПАО", city: "Москва", year: 1993, industry: "Телекоммуникации", revenue: 750, employees: 120000, assets: 2000 },
+            { name: "ММК", type: "ПАО", city: "Магнитогорск", year: 1992, industry: "Чёрная металлургия", revenue: 700, employees: 55000, assets: 1500 },
+            { name: "Россельхозбанк", type: "АО", city: "Москва", year: 2000, industry: "Банковская деятельность", revenue: 700, employees: 30000, assets: 5000 },
+            { name: "Совкомбанк", type: "ПАО", city: "Кострома", year: 1990, industry: "Банковская деятельность", revenue: 650, employees: 25000, assets: 2000 },
+            { name: "МТС", type: "ПАО", city: "Москва", year: 1993, industry: "Телекоммуникации", revenue: 570, employees: 65000, assets: 1400 },
+            { name: "Полюс", type: "ПАО", city: "Москва", year: 2006, industry: "Золотодобыча", revenue: 570, employees: 20000, assets: 1500 },
+            { name: "Ozon", type: "МКПАО", city: "Москва", year: 1998, industry: "Электронная торговля", revenue: 616, employees: 60000, assets: 1000 },
+            { name: "РусГидро", type: "ПАО", city: "Москва", year: 2004, industry: "Гидроэнергетика", revenue: 550, employees: 65000, assets: 1500 },
+            { name: "Дом.РФ", type: "АО", city: "Москва", year: 1997, industry: "Финансы и недвижимость", revenue: 530, employees: 10000, assets: 1500 },
+            { name: "ТМК", type: "ПАО", city: "Москва", year: 2001, industry: "Металлургия", revenue: 500, employees: 50000, assets: 1100 },
+            { name: "Т Плюс", type: "ПАО", city: "Москва", year: 2002, industry: "Энергетика", revenue: 500, employees: 50000, assets: 1000 },
+            { name: "ФосАгро", type: "ПАО", city: "Череповец", year: 2001, industry: "Химическая промышленность", revenue: 470, employees: 30000, assets: 1100 },
+            { name: "Трансмашхолдинг", type: "АО", city: "Москва", year: 2002, industry: "Машиностроение", revenue: 450, employees: 100000, assets: 900 },
+            { name: "МегаФон", type: "ПАО", city: "Москва", year: 2002, industry: "Телекоммуникации", revenue: 450, employees: 25000, assets: 900 },
+            { name: "КАМАЗ", type: "ПАО", city: "Набережные Челны", year: 1969, industry: "Автомобилестроение", revenue: 430, employees: 50000, assets: 700 },
+            { name: "Мечел", type: "ПАО", city: "Москва", year: 2003, industry: "Металлургия и добыча", revenue: 400, employees: 50000, assets: 1000 },
+            { name: "Русагро", type: "МКПАО", city: "Москва", year: 1995, industry: "Агропромышленность", revenue: 390, employees: 30000, assets: 600 },
+            { name: "Самолёт", type: "ПАО", city: "Москва", year: 2012, industry: "Строительство", revenue: 380, employees: 30000, assets: 600 },
+            { name: "ВымпелКом", type: "АО", city: "Москва", year: 1992, industry: "Телекоммуникации", revenue: 370, employees: 30000, assets: 700 },
+            { name: "Фикс Прайс", type: "ПАО", city: "Москва", year: 2007, industry: "Розничная торговля", revenue: 350, employees: 40000, assets: 500 },
+            { name: "Черкизово", type: "ПАО", city: "Москва", year: 2005, industry: "Пищевая промышленность", revenue: 340, employees: 50000, assets: 500 },
+            { name: "АЛРОСА", type: "ПАО", city: "Мирный", year: 1992, industry: "Алмазодобыча", revenue: 330, employees: 35000, assets: 1000 },
+            { name: "Почта России", type: "АО", city: "Москва", year: 2002, industry: "Почтовые услуги", revenue: 320, employees: 300000, assets: 600 },
+            { name: "О'КЕЙ", type: "МКПАО", city: "Санкт-Петербург", year: 2002, industry: "Розничная торговля", revenue: 310, employees: 30000, assets: 350 },
+            { name: "Акрон", type: "ПАО", city: "Великий Новгород", year: 1992, industry: "Химическая промышленность", revenue: 300, employees: 16000, assets: 650 },
+            { name: "Совкомфлот", type: "ПАО", city: "Санкт-Петербург", year: 1988, industry: "Морской транспорт", revenue: 290, employees: 9000, assets: 700 },
+            { name: "Novabev Group", type: "ПАО", city: "Москва", year: 1999, industry: "Пищевая промышленность", revenue: 280, employees: 15000, assets: 300 },
+            { name: "FESCO", type: "ПАО", city: "Москва", year: 1880, industry: "Логистика и транспорт", revenue: 270, employees: 20000, assets: 500 },
+            { name: "М.Видео-Эльдорадо", type: "ПАО", city: "Москва", year: 1993, industry: "Розничная торговля", revenue: 260, employees: 30000, assets: 350 },
+            { name: "ПИК", type: "ПАО", city: "Москва", year: 1994, industry: "Строительство и недвижимость", revenue: 250, employees: 30000, assets: 700 }
+        ]
+    
+    -
+        var chart = {
+            ox: {
+                title: 'Значение по оси OX',
+                type: 'radio',
+                name: 'ox',
+                options: [
+                    { id: 'ox-company', value: 'company', label: 'Тип' },
+                    { id: 'ox-city',    value: 'city',    label: 'Город' },
+                    { id: 'ox-year',    value: 'year',    label: 'Год основания' }
+                ]
+            },
+            oy: {
+                title: 'Значение по оси OY',
+                type: 'checkbox',
+                name: 'oy',
+                options: [
+                    { id: 'oy-max-revenue',     value: 'max_revenue',     label: 'Максимальная Выручка' },
+                    { id: 'oy-min-revenue',     value: 'min_revenue',     label: 'Минимальная Выручка' },
+                    { id: 'oy-average-revenue', value: 'average_revenue', label: 'Средняя Выручка' }
+                ]
+            }
+        }
+
+    -
+        var filter = {
+            fields: [
+                { kind: 'text', id: 'filter-name', name: 'name', label: 'Название:' },
+                {
+                    kind: 'select', id: 'filter-type', name: 'type', label: 'Тип:',
+                    options: [
+                        { value: '', label: 'Все' },
+                        { value: 'ПАО', label: 'ПАО' },
+                        { value: 'МКПАО', label: 'МКПАО' },
+                        { value: 'АО', label: 'АО' },
+                        { value: 'ОАО', label: 'ОАО' },
+                        { value: 'Госкорпорация', label: 'Госкорпорация' }
+                    ]
+                },
+                { kind: 'text', id: 'filter-city', name: 'city', label: 'Город:' },
+                {
+                    kind: 'range', label: 'Год основания:',
+                    from: { id: 'year-from', name: 'year_from' },
+                    to:   { id: 'year-to',   name: 'year_to' }
+                },
+                {
+                    kind: 'range', label: 'Выручка, млрд руб.:',
+                    from: { id: 'revenue-from', name: 'revenue_from' },
+                    to:   { id: 'revenue-to',   name: 'revenue_to' }
+                }
+            ],
+            buttons: [
+                { id: 'find-button',  value: 'Найти' },
+                { id: 'clear-button', value: 'Очистить' }
+            ]
+        }
+
+    -
+        var sortColumns = [
+            { value: 'name',      label: 'Компания' },
+            { value: 'type',      label: 'Тип' },
+            { value: 'city',      label: 'Город' },
+            { value: 'year',      label: 'Год основания' },
+            { value: 'industry',  label: 'Отрасль' },
+            { value: 'revenue',   label: 'Выручка, млрд руб.' },
+            { value: 'employees', label: 'Количество сотрудников' },
+            { value: 'assets',    label: 'Активы, млрд руб.' }
+        ]
+    -
+        var sort = {
+            levels: [
+                { id: 'sort-first',  label: 'Первый уровень:' },
+                { id: 'sort-second', label: 'Второй уровень:' },
+                { id: 'sort-third',  label: 'Третий уровень:' }
+            ],
+            orders: [
+                { value: 'asc',  label: ' по возрастанию ' },
+                { value: 'desc', label: ' по убыванию ' }
+            ],
+            button: { id: 'sort-button', value: 'Сортировать' }
+        }
+
         

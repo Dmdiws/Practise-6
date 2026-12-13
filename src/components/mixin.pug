@@ -76,3 +76,75 @@ mixin createDescription(bank)
                     h2(class=b+"__title")= bank.name
                     h3(class=b+"__subtitle")= bank.title
             p(class=b+"__text")= bank.text
+
+mixin createTable(titles, companies)
+    div.companies-info
+        h3.companies-info__title Таблица компаний
+        div.table
+            each t in titles
+                span.table__title= t
+            each c in companies
+                each value in Object.values(c)
+                    span.table__element= value
+
+mixin createGraphic(group)
+    div.axis
+        h4.axis__title= group.title
+        each o, i in group.options
+            div.chart__option
+                input(id=o.id type=group.type name=group.name value=o.value checked=(group.type === 'radio' && i === 0))
+                label(for=o.id)= o.label
+
+mixin createFilter(filter)
+    form.fields
+        each f in filter.fields
+            div.filters__option
+                case f.kind
+                    when 'select'
+                        label(for=f.id)= f.label
+                        select(id=f.id name=f.name)
+                            each o in f.options
+                                option(value=o.value)= o.label
+                    when 'range'
+                        label(for=f.from.id)= f.label
+                        input(id=f.from.id type='number' name=f.from.name)
+                        = ' до '
+                        input(id=f.to.id type='number' name=f.to.name)
+                    default
+                        label(for=f.id)= f.label
+                        input(id=f.id type='text' name=f.name)
+        div.filters__buttons                
+            each b in filter.buttons
+                input(id=b.id type='button' class="button" value=b.value)
+
+mixin createSort(sort, columns)
+    form.sorting-form
+        each level, i in sort.levels
+            -var n = i + 1
+                div.sorting-form__level
+                    label(for=level.id)= level.label
+                    select(id=level.id name='sort' + n)
+                        option(value='') Нет
+                        each c in columns
+                            option(value=c.value)= c.label
+                    div.sorting-form__type
+                        each o, j in sort.orders
+                            input(id='order' + n + '-' + o.value type='radio' name='order' + n value=o.value checked=(j === 0))
+                            = o.label
+        input(id=sort.button.id type='button' value=sort.button.value)
+
+mixin createCharts()
+    details.chart
+        summary.chart__title График
+        div.chart__container
+            +createGraphic(chart.ox)
+            +createGraphic(chart.oy)
+        div.chart__graphic
+            +createButton('Построить')
+            p.chart__text= "Здесь будет график"
+    details.filters
+        summary.filters__title Фильтр компаний
+        +createFilter(filter)
+    details.sorting 
+        summary.sorting__title Сортировка
+        +createSort(sort, sortColumns)
