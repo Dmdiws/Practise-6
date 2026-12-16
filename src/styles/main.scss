@@ -278,7 +278,7 @@ body {
                     object-fit: cover;
                     border: 2px solid transparent;
                     transition: border-color 0.3s ease;
-                    &:hover {
+                    @include hover {
                         border-color: map.get($colors, primary);
                     }
                 }
@@ -344,7 +344,7 @@ body {
                     object-fit: cover;
                     border: 2px solid transparent;
                     transition: border-color 0.3s ease;
-                    &:hover {
+                    @include hover {
                         border-color: map.get($colors, primary);
                     }
                 }
@@ -411,12 +411,16 @@ body {
     margin-top: $base-gap * 2;
     @include flex($direction: column, $gap: $base-gap * 2);
     &__img {
-        flex: 1;
         width: 60%;
         min-height: 0;
+        border: 2px solid transparent;
         object-fit: cover;
         @include mobile {
             width: 100%;
+        }
+        transition: border-color 0.3s ease;
+        @include hover {
+            border-color: map.get($colors, primary);
         }
     }
     .container {
