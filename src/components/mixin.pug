@@ -77,15 +77,19 @@ mixin createDescription(bank)
                     h3(class=b+"__subtitle")= bank.title
             p(class=b+"__text")= bank.text
 
-mixin createTable(titles, companies)
+mixin createTable(companies)
     div.companies-info
         h3.companies-info__title Таблица компаний
-        div.table
-            each t in titles
-                span.table__title= t
-            each c in companies
-                each value in Object.values(c)
-                    span.table__element= value
+        div.table 
+            if companies.length === 0
+                h1 Нет данных для отображения
+            else 
+                each c, index in companies
+                    each value, key in c
+                        if index == 0
+                            span.table__title= value
+                        else
+                            span.table__element= value
 
 mixin createGraphic(group)
     div.axis
@@ -98,7 +102,7 @@ mixin createGraphic(group)
 mixin createFilter(filter)
     form.fields
         each f in filter.fields
-            div.filters__option
+            div.filters__option(class= f.kind === 'select' ? 'filters__option--selected' : null)
                 case f.kind
                     when 'select'
                         label(for=f.id)= f.label

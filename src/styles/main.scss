@@ -215,7 +215,7 @@ body {
                 @each $element in (title, text) {
                     &__#{$element} {
                         font-size: $base-font-size;
-                        margin: 0;
+                        margin: $base-gap * 0;
                     }
                 }
 
@@ -255,7 +255,7 @@ body {
                 }
             }
 
-            .topic {
+            .topic { /*!!!!!*/
                 $component-width: 30%;
 
                 @include flex($justify: space-between, $gap: $base-gap * 2, $align: stretch);
@@ -531,6 +531,9 @@ body {
         }
         input, select {
             width: fit-content;
+        }
+        &--selected {
+            border: 2px solid map.get($colors, primary);
         }
     }
     @include mobile {

@@ -1,5 +1,7 @@
 include ../components/mixin.pug
 include ../components/data.pug
+- pageTitle = 'Шаблон'
+block conf
 doctype html
 html(lang="ru")
 head
@@ -8,5 +10,6 @@ head
     title #{title}
 body
     block header
+        h1= pageTitle
     block main
     block footer
